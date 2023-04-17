@@ -6,3 +6,5 @@
 1. Run the maven to prepare the release: `git checkout --track origin/develop && mvn -Prelease release:clean release:prepare`.
 1. Once this is complete, sync remote state so `develop` will be pointing to the latest snapshot release and the new release tag (not a GitHub release yet): `git checkout --track origin/develop && git push --follow-tags`
 1. Release automation in GitHub Actions will the build the snapshot release and final release [in GitHub Actions](../actions).
+1. Once complete review the appropriate release in Sonatype OSS repository and close it to prepare for promotion. <br/>![image](https://user-images.githubusercontent.com/94922603/232608882-0a8c516d-da38-4d7e-8667-5f310ae3dec8.png)<br/>
+1. Once steps complete, promote the closed release with the release action. <br/>![image](https://user-images.githubusercontent.com/94922603/232609118-7f86039e-a1d9-4904-aacf-507e5d2b136e.png)<br/>
