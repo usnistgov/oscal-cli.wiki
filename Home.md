@@ -4,7 +4,7 @@
 - [ ] Review and sign the [NIST GitHub Rules of Behavior form](https://odiwiki.nist.gov/pub/ODI/GitHub/GHROB.pdf) to join the [the usnistgov organization on GitHub](https://github.com/orgs/usnistgov).
 - [ ] Follow the instructions in the form and submit it to [the correct point of contact](https://pages.nist.gov/opensource/about/#joining-the-organization).
 - [ ] Request a current maintainer add the GitHub account to the [itl-oscal-admins team](https://github.com/orgs/usnistgov/teams/itl-oscal-admins) in the usnistgov organization in GitHub.
-- [ ] Create a new account on oss.sonatype.org.
+- [ ] Create a new account on [issues.sonatype.org](https://issues.sonatype.org/secure/Signup!default.jspa).
 - [ ] Request a current maintainer endorse a ticket you create to added to the correct group for this package namespace. (Example: [OSSRH-88618](https://issues.sonatype.org/browse/OSSRH-88618)).
 - [ ] Review [README.md](../README.md) for how to proceed.
 
