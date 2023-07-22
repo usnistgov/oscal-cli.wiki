@@ -10,14 +10,22 @@
 
 # Release Procedures
 
-- [ ] Ensure the `origin` remote is [this repository](..), not a fork.
-- [ ] Ensure `develop` branch has *all* the change commits for the the release you make.
-- [ ] Rebase `develop` branch on `main` to ensure future linear commit history: `git develop && git pull -r origin main`.
-- [ ] Run the maven to prepare the release: `git checkout develop && mvn -Prelease release:clean release:prepare`.
+- [ ] Rebase `develop` branch on `main` to ensure future linear commit history: `git remote set-url origin git@github.com:usnistgov/oscal-cli.git && pushd oscal-cli && git checkout --track origin/develop && git pull -r origin main`.
+- [ ] Run the maven to prepare the release: `git remote set-url origin git@github.com:usnistgov/oscal-cli.git && pushd oscal-cli && git checkout --track origin/develop mvn release:clean release:prepare`.
 - [ ] Once this is complete, sync remote state so `develop` will be pointing to the latest snapshot release and the new release tag (not a GitHub release yet): `git checkout develop && git push --follow-tags`
-- [ ] Once the tagged version is completed for the associated release, merge the tag and release prep into `main` branch to finish the release: `git checkout main && git merge --ff-only v0x.y.z && git push origin HEAD`.
+- [ ] Once the tagged version is completed for the associated release, merge the tag and release prep into `main` branch to finish the release: `git remote set-url origin git@github.com:usnistgov/oscal-cli.git && pushd oscal-cli && git checkout --track origin/main && git merge --ff-only v0x.y.z && git push origin HEAD`.
 - [ ] Release automation in GitHub Actions will the build the snapshot release and final release [in GitHub Actions](../actions).
 - [ ] Once complete review the appropriate release in Sonatype OSS repository and close it to prepare for promotion. <br/>![image](https://user-images.githubusercontent.com/94922603/232608882-0a8c516d-da38-4d7e-8667-5f310ae3dec8.png)<br/>
 - [ ] Once steps complete, promote the closed release with the release action. <br/>![image](https://user-images.githubusercontent.com/94922603/232609118-7f86039e-a1d9-4904-aacf-507e5d2b136e.png)<br/>
 - [ ] Go to [the releases section and create the release notes](../releases) based on the new `0x.y.z` tag.
 - [ ] Ensure `develop` branch is based off `main` for linear commits on future releases: `git checkout develop && git pull -r origin main`.
+
+# Release Rollback Procedures
+
+Sometimes a release doesn't go as planned or a change must be made before a release if finalized. In GitHub and our usage, a release must be associated with a tag, so we must delete the tag, remove commits, and re-release with the above in emergency situations.
+
+- [ ] Update the development environment on the target branch, likely `develop`: `git remote set-url origin git@github.com:usnistgov/oscal-cli.git && git clone git@github.com:usnistgov/oscal-cli.git && pushd oscal-cli && git fetch --tags && git checkout --track origin/develop`
+- [ ] Delete a pre-existing tag for the release to be rolled back: `git remote set-url origin git@github.com:usnistgov/oscal-cli.git && git tag --delete vX.Y.Z && git push --delete origin vX.Y.Z`
+- [ ] If necessary and you have made invalid commits with the Maven plugins that begin with `[maven` determine how many commits you must remove from the target branch to rollback the release. You will use this in the next step. Count the number of commits before, not including the commit you want to keep. That will be `N` below.
+- [ ] Remove commits from target branch, likely `develop`: `git remote set-url origin git@github.com:usnistgov/oscal-cli.git && git checkout develop && git reset --hard origin/develop && git reset --hard HEAD~N # N is the number commits before the commit you keep, do not include it && git push origin HEAD -f`
+- Re-run release procedures.
