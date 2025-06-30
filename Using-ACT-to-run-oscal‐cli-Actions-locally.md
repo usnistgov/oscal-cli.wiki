@@ -1,0 +1,9 @@
+Run the build action locally
+
+```
+act "on: workflow_dispatch" -j build-artifacts --container-architecture linux/amd64
+```
+
+If `"on: workflow_dispatch"` is not present, ACT defaults to the `"on: push"` event. In the build action, there is one step (Initialize CodeQL) that fails because it requires a token. Based on how this action is written, this step is skipped during a `"on: workflow_dispatch"` event.
+
+Refer to [this doc](https://github.com/usnistgov/dioptra/blob/dev/dev-kb/nektos-act/README.md) for more details on how to use Nektos-ACT to run GitHub actions locally.
