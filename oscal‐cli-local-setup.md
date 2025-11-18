@@ -1,0 +1,54 @@
+(writing in progress)
+## How to set up java for local building and testing:
+
+1. Go to https://adoptium.net/temurin/releases/ and get JDK version 11 LTS for your operating system
+2. Once installed, run `/usr/libexec/java_home -V` to see the path to the installed JDK. You may have other JDKs installed. Copy the path listed for temurin 11 JDK.
+3. Create/edit the file `~/.m2/toolchains.xml` and add the below. This tells Maven where the temurin 11 JDK is located, which is used to build the `oscal-cli`, `liboscal-java`, and `metaschema-java` projects. For additional information, see: https://maven.apache.org/guides/mini/guide-using-toolchains.html
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<toolchains>
+  <!-- JDK toolchains -->
+  <toolchain>
+    <type>jdk</type>
+    <provides>
+      <version>11</version>
+      <vendor>temurin</vendor>
+    </provides>
+    <configuration>
+      <jdkHome>INSERT PATH HERE</jdkHome>
+    </configuration>
+  </toolchain>
+</toolchains>
+```
+
+## Switching between java installations
+The build instructions `pom.xml` of `oscal-cli` specify Temurin 11, but you may have additional java installations.
+To see what you have installed, run `/usr/libexec/java_home -V`
+
+You can set a command line alias to switch your active java installation.
+
+### Mac
+#### bash
+```bash
+vim ~/.bash_profile
+alias j11="export JAVA_HOME=`/usr/libexec/java_home -v 11.0.26`; java -version"
+source ~/.bash_profile
+```
+#### zsh
+```zsh
+vim ~/.zsh_profile
+alias j11="export JAVA_HOME=`/usr/libexec/java_home -v 11.0.26`; java -version"
+source ~/.zsh_profile
+```
+
+## Local building and testing
+`oscal-cli` depends on `liboscal-java` and `metaschema-java`
+`git clone` all three repositories
+
+In each repository, run `mvn install`
+This installs each project locally in `~/.m2/repository/gov/nist/secauto`
+```bash
+cd target/cli-core-VERSION-oscal-cli/bin
+./oscal-cli -version
+```
