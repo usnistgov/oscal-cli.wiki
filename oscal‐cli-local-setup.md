@@ -44,11 +44,14 @@ source ~/.zsh_profile
 
 ## Local building and testing
 `oscal-cli` depends on `liboscal-java` and `metaschema-java`
+
 `git clone` all three repositories
 
 In each repository, run `mvn install`
-This installs each project locally in `~/.m2/repository/gov/nist/secauto`
+This installs each project in its repository. You can run the executables:
 ```bash
 cd target/cli-core-VERSION-oscal-cli/bin
 ./oscal-cli -version
 ```
+
+This also installs each project locally in `~/.m2/repository/gov/nist/secauto`. Each installed version is contained in a separate folder.
