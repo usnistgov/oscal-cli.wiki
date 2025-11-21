@@ -1,4 +1,3 @@
-(writing in progress)
 ## How to set up java for local building and testing:
 
 1. Go to https://adoptium.net/temurin/releases/ and get JDK version 11 LTS for your operating system
@@ -30,7 +29,7 @@ Run `java -version` to see your active java installation. Take note of the versi
 
 You can set a command line alias to switch your active java installation between version 11 and your current active java version.
 
-### Mac
+### Mac/Linux
 
 Open your shell's configuration file
 ```bash
@@ -70,11 +69,38 @@ OpenJDK 64-Bit Server VM Temurin-11.0.26+4 (build 11.0.26+4, mixed mode)
 
 `git clone` all three repositories
 
-In each repository, run `mvn install`
-This installs each project in its repository. You can run the executables:
+Run `mvn install` in `metaschema-java`, `liboscal-java`, `oscal-cli` repositories in that order.
+This installs each project in its repository. You can run the oscal-cli executable:
 ```bash
-> cd target/cli-core-VERSION-oscal-cli/bin
-> ./oscal-cli -version
+cd target/cli-core-VERSION-oscal-cli/bin
+./oscal-cli -version
 ```
 
 This also installs each project locally in `~/.m2/repository/gov/nist/secauto`. Each installed version is contained in a separate folder.
+
+## Build a new/prototype version
+
+1. Set the OSCAL submodule in `liboscal-java` to a tag/commit hash
+```bash
+cd oscal/
+git checkout <commit id> # commit hash, if prototype branch
+git checkout v1.1.3 # tag, if release
+```
+
+2. Change version in pom.xml
+
+Original
+```xml
+<version>3.0.4</version>
+```
+
+New
+```xml
+<version>3.0.4-WORKING</version>
+```
+
+3. Build
+```bash
+# return to root directory of repository before building
+mvn install
+```
