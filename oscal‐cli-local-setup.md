@@ -26,20 +26,43 @@
 The build instructions `pom.xml` of `oscal-cli` specify Temurin 11, but you may have additional java installations.
 To see what you have installed, run `/usr/libexec/java_home -V`
 
-You can set a command line alias to switch your active java installation.
+Run `java -version` to see your active java installation. Take note of the version number.
+
+You can set a command line alias to switch your active java installation between version 11 and your current active java version.
 
 ### Mac
-#### bash
+
+Open your shell's configuration file
 ```bash
-vim ~/.bash_profile
-alias j11="export JAVA_HOME=`/usr/libexec/java_home -v 11.0.26`; java -version"
-source ~/.bash_profile
+vim ~/.bashrc
 ```
-#### zsh
+
 ```zsh
-vim ~/.zsh_profile
+vim ~/.zshrc
+```
+Add an alias for version 11 and your current active java version.
+```bash
 alias j11="export JAVA_HOME=`/usr/libexec/java_home -v 11.0.26`; java -version"
-source ~/.zsh_profile
+```
+```bash
+alias jxx="export JAVA_HOME=`/usr/libexec/java_home -v <version>`; java -version"
+```
+
+Reload shell configuration to apply changes.
+```bash
+source ~/.bashrc
+```
+
+```zsh
+source ~/.zshrc
+```
+
+Use the alias to switch back and forth between java versions.
+```bash
+> j11
+openjdk version "11.0.26" 2025-01-21
+OpenJDK Runtime Environment Temurin-11.0.26+4 (build 11.0.26+4)
+OpenJDK 64-Bit Server VM Temurin-11.0.26+4 (build 11.0.26+4, mixed mode)
 ```
 
 ## Local building and testing
@@ -50,8 +73,8 @@ source ~/.zsh_profile
 In each repository, run `mvn install`
 This installs each project in its repository. You can run the executables:
 ```bash
-cd target/cli-core-VERSION-oscal-cli/bin
-./oscal-cli -version
+> cd target/cli-core-VERSION-oscal-cli/bin
+> ./oscal-cli -version
 ```
 
 This also installs each project locally in `~/.m2/repository/gov/nist/secauto`. Each installed version is contained in a separate folder.
