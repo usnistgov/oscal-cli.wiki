@@ -84,10 +84,12 @@ This also installs each project locally in `~/.m2/repository/gov/nist/secauto`. 
 ```bash
 cd oscal/
 git checkout <commit id> # commit hash, if prototype branch
-git checkout v1.1.3 # tag, if release
+git checkout v1.2.2 # tag, if release
 ```
 
-2. Change version in pom.xml
+2. Change version in pom.xml of liboscal-java
+
+Example of change:
 
 Original
 ```xml
@@ -96,11 +98,11 @@ Original
 
 New
 ```xml
-<version>3.0.4-WORKING</version>
+<version>3.0.5-OSCAL-1.2.2</version>
 ```
 
-3. Build
+3. Build liboscal-java
 ```bash
-# return to root directory of repository before building
+# return to root directory of liboscal-java repository before building
 mvn install
 ```
