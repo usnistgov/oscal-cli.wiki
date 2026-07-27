@@ -78,7 +78,7 @@ cd target/cli-core-VERSION-oscal-cli/bin
 
 This also installs each project locally in `~/.m2/repository/gov/nist/secauto`. Each installed version is contained in a separate folder.
 
-## Build a new/prototype version
+## Build a new/prototype version of `liboscal-java`
 
 1. Set the OSCAL submodule in `liboscal-java` to a tag/commit hash
 ```bash
@@ -87,7 +87,7 @@ git checkout <commit id> # commit hash, if prototype branch
 git checkout v1.2.2 # tag, if release
 ```
 
-2. Change version in pom.xml of liboscal-java
+2. Change version in pom.xml of `liboscal-java`. This step prevents the install of your prototype version from overwriting your currently installed version.
 
 Example of change:
 
@@ -98,10 +98,10 @@ Original
 
 New
 ```xml
-<version>3.0.5-OSCAL-1.2.2</version>
+<version>3.1.0</version>
 ```
 
-3. Build liboscal-java
+3. Build `liboscal-java`
 ```bash
 # return to root directory of liboscal-java repository before building
 mvn install
