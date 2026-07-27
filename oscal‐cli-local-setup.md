@@ -87,13 +87,13 @@ git checkout <commit id> # commit hash, if prototype branch
 git checkout v1.2.2 # tag, if release
 ```
 
-2. Change version in pom.xml of `liboscal-java`. This step prevents the install of your prototype version from overwriting your currently installed version.
+2. Change `<version>` in `pom.xml` of `liboscal-java`. This step prevents the install of your prototype version from overwriting your currently installed version.
 
 Example of change:
 
 Original
 ```xml
-<version>3.0.4</version>
+<version>3.0.3</version>
 ```
 
 New
@@ -101,8 +101,33 @@ New
 <version>3.1.0</version>
 ```
 
-3. Build `liboscal-java`
+3. Rebuild `liboscal-java`
 ```bash
 # return to root directory of liboscal-java repository before building
+mvn install
+```
+
+4. Rebuild `oscal-cli` to use your prototype `liboscal-java`. Go to `pom.xml` of `oscal-cli` and change the following line to use the prototype version
+```xml
+<dependency.liboscal-java.version>3.1.0</dependency.liboscal-java.version>
+```
+
+5. Change `<version>` in `pom.xml` of `oscal-cli`. This step prevents the install of your prototype version from overwriting your currently installed version.
+
+Example of change:
+
+Original
+```xml
+<version>1.0.3</version>
+```
+
+New
+```xml
+<version>1.1.0</version>
+```
+
+6. Rebuild `oscal-cli`
+```bash
+# return to root directory of oscal-cli repository before building
 mvn install
 ```
