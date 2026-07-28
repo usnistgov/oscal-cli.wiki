@@ -70,13 +70,25 @@ OpenJDK 64-Bit Server VM Temurin-11.0.26+4 (build 11.0.26+4, mixed mode)
 `git clone` all three repositories
 
 Run `mvn install` in `metaschema-java`, `liboscal-java`, `oscal-cli` repositories in that order.
-This installs each project in its repository. You can run the oscal-cli executable:
+This installs each project in its repository and also installs each project locally in `~/.m2/repository/gov/nist/secauto`. Each installed version is contained in a separate folder.
+
+You can run the oscal-cli executable:
 ```bash
 cd target/cli-core-VERSION-oscal-cli/bin
 ./oscal-cli -version
 ```
 
-This also installs each project locally in `~/.m2/repository/gov/nist/secauto`. Each installed version is contained in a separate folder.
+By running `oscal-cli -version`, you can see these dependencies.
+```shell
+> oscal-cli -version
+
+oscal-cli 1.0.3 built at 2025-03-12 13:50 from branch main (5cfe61c) at https://github.com/usnistgov/oscal-cli.git
+liboscal-java v3.0.3 built at 2025-03-11 20:54 from branch main (f2ca876) at https://github.com/usnistgov/liboscal-java.git
+oscal v1.1.2 built at 2025-03-11 20:54 from branch 4f02dac6f698efda387cc5f55bc99581eaf494b6 (4f02dac) at https://github.com/usnistgov/OSCAL.git
+metaschema-java 0.12.2 built at 2023-09-19T20:12:43+0000 from branch f50c0658054175fd2d72fb8755404e8a998e0fb3 (f50c065) at https://github.com/usnistgov/metaschema-java
+metaschema v0.9.0 built at 2023-09-19T20:12:43+0000 from branch a36f579e1e30abb2263895242cdbd2cf4bd29513 (a36f579) at https://github.com/usnistgov/metaschema
+
+```
 
 ## Build a new/prototype version of `liboscal-java`
 
