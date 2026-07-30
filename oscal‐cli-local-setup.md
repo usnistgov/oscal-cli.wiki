@@ -69,6 +69,19 @@ OpenJDK 64-Bit Server VM Temurin-11.0.26+4 (build 11.0.26+4, mixed mode)
 
 `git clone` all three repositories
 
+```shell
+git clone https://github.com/usnistgov/metaschema-java.git
+```
+
+```shell
+git clone https://github.com/usnistgov/liboscal-java.git
+```
+
+```shell
+git clone https://github.com/usnistgov/oscal-cli.git
+```
+
+
 Run `mvn install` in `metaschema-java`, `liboscal-java`, `oscal-cli` repositories in that order.
 This installs each project in its repository and also installs each project locally in `~/.m2/repository/gov/nist/secauto`. Each installed version is contained in a separate folder.
 
@@ -90,7 +103,7 @@ metaschema v0.9.0 built at 2023-09-19T20:12:43+0000 from branch a36f579e1e30abb2
 
 ```
 
-## Build a new/prototype version of `liboscal-java`
+## Build a new/prototype version of `liboscal-java` , to update its OSCAL version
 
 1. Set the OSCAL submodule in `liboscal-java` to a tag/commit hash
 ```bash
