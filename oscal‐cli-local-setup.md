@@ -154,5 +154,5 @@ New
 6. Rebuild `oscal-cli`
 ```bash
 # return to root directory of oscal-cli repository before building
-mvn install
+mvn install -o # -o offline mode, to limit build to only local repositories
 ```
