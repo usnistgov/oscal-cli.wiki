@@ -151,8 +151,11 @@ New
 <version>1.1.0</version>
 ```
 
+Note: make sure `dependency.log4j2.version` in both pom.xml files have matching versions
+
 6. Rebuild `oscal-cli`
 ```bash
 # return to root directory of oscal-cli repository before building
 mvn install -o # -o offline mode, to limit build to only local repositories
 ```
+
