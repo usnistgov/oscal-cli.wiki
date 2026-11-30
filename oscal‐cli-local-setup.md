@@ -159,3 +159,10 @@ Note: make sure `dependency.log4j2.version` in both pom.xml files have matching 
 mvn install -o # -o offline mode, to limit build to only local repositories
 ```
 
+### Extended command, build while preventing reformatting changes
+
+```bash
+mvn clean install -o -Dformatter.skip=true -Dlicense.skip=true # to prevent reformatting changes from cluttering git history
+```
+
+
